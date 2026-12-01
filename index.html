@@ -58,7 +58,7 @@ function hourOf(x,w){
 }
 function toHour(ang){return side(ang)}
 function hText(h){return h+'へ'}
-const side=(a,ref=0)=>{const d=a-ref;return d>15?'右':d<-15?'左':'前'};
+const side=(a,ref=0)=>{const d=a-ref;return d>15?'右':d<-15?'左':'直進'};
 function makeGeo(w,h){
  const f=(w/2)/Math.tan(P.fov/2*Math.PI/180),hc=P.cam/100,th=P.pitch*Math.PI/180;
  return (x,y)=>{
@@ -147,7 +147,7 @@ function step(){
    const near=ci.g.d<=P.cane/100+0.3;
    if(near&&!S.ciNear){
     S.ciNear=true;S.ciFar=true;
-    const ord2={'左':0,'前':1,'右':2};const hs=[...new Set(r.ln.filter(b=>b.y1<=ci.y1).map(b=>side(b.ang,ci.g.a)))].sort((a,b)=>ord2[a]-ord2[b]);
+    const ord2={'左':0,'直進':1,'右':2};const hs=[...new Set(r.ln.filter(b=>b.y1<=ci.y1).map(b=>side(b.ang,ci.g.a)))].sort((a,b)=>ord2[a]-ord2[b]);
     speak(hs.length?'分岐です。'+hs.join('と')+'に道があります。':'分岐です。',2);
    }else if(!near&&!S.ciFar){S.ciFar=true;speak('分岐が、'+side(ci.g.a)+'にあります。',2)}
   }
